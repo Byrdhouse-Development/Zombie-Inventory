@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "zombie-inventory",
+	"version": "${version}",
+	"name": "zombie inventory",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/zombie-inventory/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"wyrm.zominv.ZombieInventory"
+		],
+		"client": [
+			"wyrm.zominv.ZombieInventoryClient"
+		],
+		"fabric-datagen": [
+			"wyrm.zominv.ZombieInventoryDataGenerator"
+		]
+	},
+	"mixins": [
+		"zombie-inventory.mixins.json",
+		{
+			"config": "zombie-inventory.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.17.2",
+		"minecraft": "~1.21.9",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}
